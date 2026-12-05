@@ -1,8 +1,4 @@
 <Project>
-  <PropertyGroup>
-    <LombiqAnalyzers>$(LombiqAnalyzers);Lombiq.Analyzers.VisualStudioExtension</LombiqAnalyzers>
-  </PropertyGroup>
-
   <ItemGroup>
     <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)Lombiq.Analyzers.VisualStudioExtension.globalconfig" />
   </ItemGroup>
