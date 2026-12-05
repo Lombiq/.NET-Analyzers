@@ -1,4 +1,8 @@
 <Project>
+  <PropertyGroup>
+    <LombiqAnalyzers>$(LombiqAnalyzers);Lombiq.Analyzers.Orchard1</LombiqAnalyzers>
+  </PropertyGroup>
+
   <ItemGroup>
     <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)Lombiq.Analyzers.Orchard1.globalconfig" />
     <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)../Lombiq.Analyzers.OrchardCore/Lombiq.Analyzers.OrchardCore.globalconfig" />
