@@ -1,6 +1,5 @@
 <Project>
   <PropertyGroup>
-    <LombiqAnalyzers>$(LombiqAnalyzers);Lombiq.Analyzers</LombiqAnalyzers>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- Don't run analyzers during Visual Studio build, not to slow down development. They still run during dotnet
          build. By making this conditional, it won't overwrite the value if you set it in the Directory.Build.props
@@ -27,9 +26,6 @@
          installed by the user. See:
          https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#_skipupgradenetanalyzersnugetwarning. -->
     <_SkipUpgradeNetAnalyzersNuGetWarning>true</_SkipUpgradeNetAnalyzersNuGetWarning>
-    <!-- Make Nullable enabled unless explicitly disabled in the project file. This is not supported for .NET Framework,
-         so projects that inherit from Lombiq.Analyzers.NetFx are excluded. -->
-    <Nullable Condition="'$(Condition)' == '' AND !$(LombiqAnalyzers.Contains('Lombiq.Analyzers.NetFx'))">enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
