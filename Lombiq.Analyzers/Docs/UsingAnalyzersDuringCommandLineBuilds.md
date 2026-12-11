@@ -18,7 +18,7 @@ If you want analyzer violations to fail the build (recommended) then also use `T
 dotnet build MySolution.sln --no-incremental /p:TreatWarningsAsErrors=true
 ```
 
-NuGet security advisory warnings about vulnerable packages (NU1901-NU1904) are kept as warnings even then via `WarningsNotAsErrors` by default, so they remain visible without failing the build. To make them fail the build too, set `<TreatNuGetAuditWarningsAsErrors>true</TreatNuGetAuditWarningsAsErrors>` in your _Directory.Build.props_ file (before importing _Build.props_ if you use the analyzers from a submodule), or override `WarningsNotAsErrors` in your project.
+NuGet security advisory warnings about vulnerable packages (NU1901-NU1904) are kept as warnings even then via `WarningsNotAsErrors` by default, so they remain visible without failing the build. To make them fail the build too, set `<TreatNuGetAuditWarningsAsErrors>true</TreatNuGetAuditWarningsAsErrors>` in your _Directory.Build.props_ file (before importing _Build.props_ if you use the analyzers from a submodule), or override `WarningsNotAsErrors` in your project. Note that NuGet doesn't load props files from packages during restore, when these warnings are generated, so this default only applies if you use the analyzers from a submodule. If you use the NuGet package and treat warnings as errors, add `<WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>` to your _Directory.Build.props_ file. [Lombiq GitHub Actions](https://github.com/Lombiq/GitHub-Actions) builds do this by default.
 
 ## .NET code style analysis
 

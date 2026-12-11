@@ -30,7 +30,7 @@
          This way, they stay visible without failing the build when an update isn't available yet. See:
          https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1901-nu1904. Set
          TreatNuGetAuditWarningsAsErrors to true before importing this file to opt out, or override WarningsNotAsErrors
-         in your project. -->
+         in your project. Note that this doesn't apply to restore when used from the NuGet package, see the docs. -->
     <WarningsNotAsErrors Condition="'$(TreatNuGetAuditWarningsAsErrors)' != 'true'">$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
   </PropertyGroup>
 
