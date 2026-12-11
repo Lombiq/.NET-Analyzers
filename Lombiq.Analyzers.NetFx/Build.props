@@ -27,6 +27,12 @@
          installed by the user. See:
          https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#_skipupgradenetanalyzersnugetwarning. -->
     <_SkipUpgradeNetAnalyzersNuGetWarning>true</_SkipUpgradeNetAnalyzersNuGetWarning>
+    <!-- Keep NuGet security advisories for vulnerable packages as warnings even if warnings are treated as errors.
+         This way, they stay visible without failing the build when an update isn't available yet. See:
+         https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu1901-nu1904. Set
+         TreatNuGetAuditWarningsAsErrors to true before importing this file to opt out, or override WarningsNotAsErrors
+         in your project. -->
+    <WarningsNotAsErrors Condition="'$(TreatNuGetAuditWarningsAsErrors)' != 'true'">$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
   </PropertyGroup>
 
   <ItemGroup>

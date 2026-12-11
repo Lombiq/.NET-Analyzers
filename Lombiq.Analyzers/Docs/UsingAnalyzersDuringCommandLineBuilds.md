@@ -18,6 +18,8 @@ If you want analyzer violations to fail the build (recommended) then also use `T
 dotnet build MySolution.sln --no-incremental /p:TreatWarningsAsErrors=true
 ```
 
+NuGet security advisory warnings about vulnerable packages (NU1901-NU1904) are kept as warnings even then via `WarningsNotAsErrors` by default, so they remain visible without failing the build. To make them fail the build too, set `<TreatNuGetAuditWarningsAsErrors>true</TreatNuGetAuditWarningsAsErrors>` in your _Directory.Build.props_ file (before importing _Build.props_ if you use the analyzers from a submodule), or override `WarningsNotAsErrors` in your project.
+
 ## .NET code style analysis
 
 If you want code style analysis configured in _.globalconfig_ (i.e. IDE\* rules, this is not applicable to the others) to be checked during build too (it's already checked during editing) then you'll need to run the build with `RunAnalyzersDuringBuild=true`. **Don't** enable `EnforceCodeStyleInBuild` as explained in [the docs](https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/overview#code-style-analysis) because that always uses the analyzers from the .NET SDK, not the explicitly referenced packages, and violations won't show up (see [this comment](https://github.com/dotnet/roslyn/issues/50785#issuecomment-768606882)).
