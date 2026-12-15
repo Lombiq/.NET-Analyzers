@@ -16,6 +16,8 @@ jobs:
       build-directory: TestSolutions/Lombiq.Analyzers.PackageReference
       timeout-minutes: 30
       build-expected-code-analysis-errors: |
+        CS8618: Non-nullable property
+        CS8625: Cannot convert null literal to non-nullable reference type.
         IDE0044: Make field readonly.
         MA0003: Name the parameter to improve code readability
         S2933: Make 'Number' 'readonly'.
@@ -29,6 +31,8 @@ jobs:
       build-directory: TestSolutions/Lombiq.Analyzers.ProjectReference
       timeout-minutes: 30
       build-expected-code-analysis-errors: |
+        CS8618: Non-nullable property
+        CS8625: Cannot convert null literal to non-nullable reference type.
         IDE0044: Make field readonly.
         MA0003: Name the parameter to improve code readability
         S2933: Fields that are only assigned in the constructor should be "readonly"
