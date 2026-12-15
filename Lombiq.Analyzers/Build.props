@@ -26,6 +26,10 @@
          installed by the user. See:
          https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#_skipupgradenetanalyzersnugetwarning. -->
     <_SkipUpgradeNetAnalyzersNuGetWarning>true</_SkipUpgradeNetAnalyzersNuGetWarning>
+    <!-- Enable nullable reference types, unless explicitly disabled in the project file. This functionality is limited
+         in .NET Framework projects, so if nullability gives you any problems don't hesitate to add
+         <Nullable>disable</Nullable> to the csproj file or to the beginning of the file that references this one. -->
+    <Nullable Condition="'$(Condition)' == ''">enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
